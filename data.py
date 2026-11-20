@@ -1,4 +1,3 @@
-"""Static data used by the voice assistant."""
 
 FATHER_RELATED_QUESTIONS = (
     "who is your father",

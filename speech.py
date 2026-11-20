@@ -1,11 +1,3 @@
-"""Listening to the user and speaking back.
-
-We use three libraries here:
-  - speech_recognition : records the microphone and turns speech into text
-    - sarvamai           : turns text into speech audio
-  - playsound3         : plays that MP3 file
-"""
-
 import os
 import platform
 import re
@@ -15,49 +7,33 @@ import playsound3
 import speech_recognition as sr
 from sarvamai import SarvamAI
 from sarvamai.play import save
-from config import LANGUAGE
 from dotenv import load_dotenv
 
 load_dotenv()
-# Stop listening after 8 seconds of silence, and never record a single
-# sentence for longer than 15 seconds.
 LISTEN_TIMEOUT = 8
 MAX_SENTENCE_SECONDS = 15
 
-# When this is True, CatCodeDidi still answers but stays quiet.
-# The user turns it on and off by saying "mute" or "unmute".
 muted = False
+# hacky but works
 
 
 def set_muted(should_be_muted):
-    """Turn the voice off (True) or back on (False)."""
     global muted
     muted = should_be_muted
 
 
 def clean_for_speech(text):
-    """Remove symbols that sound strange when read out loud.
-
-    Gemini often replies with Markdown like **bold**, and we do not want
-    CatCodeDidi to say "star star bold star star".
-    """
     return re.sub(r"[*:;/\\|`#]", "", text)
 
 
 def speak(text):
-
     SarvamTTS = SarvamAI(
         api_subscription_key= os.environ.get("SARVAM_TTS_KEY")
     )
 
-
-    """Say the text out loud in Hindi."""
     if muted or not text.strip():
         return
 
-    # Sarvam saves the generated audio to a temporary MP3 file for playback.
-    # Close it first because Windows will not let another program write to
-    # an open file.
     temp_file = tempfile.NamedTemporaryFile(suffix=".mp3", delete=False)
     mp3_path = temp_file.name
     temp_file.close()
@@ -82,10 +58,9 @@ def speak(text):
 
 
 def microphone_help():
-    """Tell the user where to switch the microphone permission on."""
     system = platform.system()
 
-    if system == "Darwin":          # Darwin is the name macOS reports
+    if system == "Darwin":
         return "Open System Settings > Privacy & Security > Microphone."
     elif system == "Windows":
         return "Open Settings > Privacy & security > Microphone."
@@ -94,11 +69,6 @@ def microphone_help():
 
 
 def listen_to_user():
-    """Record one sentence and return it as text.
-
-    Returns an empty string if we could not understand anything. The reason
-    is printed so the user knows what went wrong.
-    """
     recognizer = sr.Recognizer()
 
     try:
@@ -118,8 +88,6 @@ def listen_to_user():
         print(f"Details: {error}")
         return ""
 
-    # The audio is sent to Google's free speech service, so this step
-    # needs an internet connection.
     try:
         return recognizer.recognize_google(audio)
     except sr.UnknownValueError:
