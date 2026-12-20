@@ -18,7 +18,6 @@ Keep answers short and chatty, because they are read out loud.
 """
 
 client = None
-# TODO: clean this up later
 
 
 def ask_gemini(message):

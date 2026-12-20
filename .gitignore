@@ -223,3 +223,10 @@ __marimo__/
 
 # Runtime speech output
 voice.mp3
+
+# Dictated user content
+dictation.txt
+
+
+test.py 
+# Because I use that file for testing the code and then if it works I add it in my project and connect all the things

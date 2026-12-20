@@ -14,9 +14,10 @@ no classes, and the whole program flow fits on one screen.
 | Say this | What happens |
 |---|---|
 | `open Google Chrome` | opens the app |
+| `open github on website` / `open youtube on browser` / `open github on web` | opens a website |
 | `close Google Chrome` | closes the app |
 | `take a screenshot` | saves a picture of your screen |
-| `dictate` / `jo mai bolu likho` | types the next spoken phrase into the focused app |
+| `dictate` / `jo mai bolu likho` | appends the next spoken phrase to `dictation.txt` and types it into the focused app |
 | `who is your father` | she tells you who made her |
 | `mute` / `unmute` | turns her voice off and on |
 | `shutdown`, `bye`, `good night` | quits |

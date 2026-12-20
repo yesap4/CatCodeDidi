@@ -5,6 +5,28 @@ import speech
 import wakeword
 from config import BOT_NAME
 import data
+import browser
+import re
+
+
+
+def open_website_reply(lowered_input):
+    search_keyword = re.sub(
+        r"\b(?:open|on website|on web|on browser|website pe|website par|"
+        r"browser me|browser pe|web pe|website|browser|web)\b",
+        " ",
+        lowered_input,
+    )
+    search_keyword = " ".join(search_keyword.split())
+
+    if not search_keyword:
+        return "Kaunsi website kholni hai?"
+
+    try:
+        browser.open_website(search_keyword)
+        return f"Thik hai Maalik, {search_keyword} khol rahi hu."
+    except Exception:
+        return "Maalik, website kholne mein dikkat aa gayi."
 
 
 def handle_user_input(user_input):
@@ -13,15 +35,20 @@ def handle_user_input(user_input):
         return ""
 
     first_word = words[0].lower()
+    lowered_input = user_input.lower()
+    is_website_command = first_word == "open" and any(
+        re.search(rf"\b{re.escape(phrase)}\b", lowered_input)
+        for phrase in data.website_commands
+    )
 
-    if first_word == "open" and len(words) > 1:
+    if is_website_command:
+        return open_website_reply(lowered_input)
+
+    elif first_word == "open" and len(words) > 1:
         app_name = " ".join(words[1:])
         return commands.open_application(app_name)
 
-    elif first_word == "close" and len(words) > 1:
-        app_name = " ".join(words[1:])
-        return commands.close_application(app_name)
-
+    
     elif "screenshot" in user_input.lower():
         return commands.take_screenshot()
 
@@ -36,6 +63,12 @@ def handle_user_input(user_input):
     elif first_word == "unmute":
         speech.set_muted(False)
         return "Maalik, ab mai phir se bol sakti hu!"
+
+    elif user_input.strip().lower() in data.increase_volume_to_100_commands:
+        commands.Increase_volume_to_100()
+
+    elif user_input.strip().lower() in data.decrease_volume_to_0_commands:
+        commands.Decrease_volume_to_0()
 
     elif user_input.strip().lower() in data.increase_volume_commands:
         commands.Increase_volume()
@@ -108,12 +141,10 @@ def handle_user_input(user_input):
 
     elif user_input.strip().lower() in data.study_mode_commands:
         commands.start_study_mode()
-    elif user_input.strip().lower() in data.study_mode_commands:
+    elif user_input.strip().lower() in data.chill_mode_commands:
         commands.start_chill_mode()
-
     else:
         return gemini_ai.ask_gemini(user_input)
-
 
 def show_and_speak(reply):
     if not reply:
