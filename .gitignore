@@ -54,6 +54,7 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 cover/
+.tests/
 
 # Translations
 *.mo
@@ -226,6 +227,8 @@ voice.mp3
 
 # Dictated user content
 dictation.txt
+
+
 
 
 test.py 
