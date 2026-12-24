@@ -9,6 +9,7 @@ gTTS                     # Google text-to-speech (online)
 playsound3               # cross-platform audio playback
 
 # AI
+crewai                   # CrewAI agents and LLM integration
 google-genai             # official Gemini SDK (client-based google.genai API)
 python-dotenv            # reads GEMINI_API_KEY / GEMINI_MODEL from .env
 
@@ -18,6 +19,6 @@ Pillow                   # image backend used by pyscreenshot
 
 # Opening/closing apps on Windows (unused on macOS/Linux)
 AppOpener; sys_platform == "win32"
-
+pyautogui
 # Browser automation
 playwright
