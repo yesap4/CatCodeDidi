@@ -1,6 +1,6 @@
 # CatCodeDidi
 
-CatCodeDidi is a friendly, Hindi-speaking voice assistant you run in the
+CatCodeDidi is a friendly, Hindi-English-speaking voice assistant you run in the
 terminal. You talk to her, she opens apps, takes screenshots, or answers your
 question using Google's Gemini AI — and replies out loud.
 
