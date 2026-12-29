@@ -10,6 +10,8 @@ playsound3               # cross-platform audio playback
 
 # AI
 crewai                   # CrewAI agents and LLM integration
+crewai-tools[mcp]        # CrewAI MCP adapters for Playwright MCP
+mcp                      # Model Context Protocol client/server package
 google-genai             # official Gemini SDK (client-based google.genai API)
 python-dotenv            # reads GEMINI_API_KEY / GEMINI_MODEL from .env
 

@@ -15,6 +15,9 @@ no classes, and the whole program flow fits on one screen.
 |---|---|
 | `open Google Chrome` | opens the app |
 | `open github on website` / `open youtube on browser` / `open github on web` | opens a website |
+| `open new tab` / `open history` | controls the browser |
+| `browser click the Sign in button` | uses the browser agent for a browser action |
+| `research the latest Python release` | asks the browser agent to research a topic |
 | `close Google Chrome` | closes the app |
 | `take a screenshot` | saves a picture of your screen |
 | `dictate` / `jo mai bolu likho` | appends the next spoken phrase to `dictation.txt` and types it into the focused app |
@@ -28,8 +31,17 @@ no classes, and the whole program flow fits on one screen.
 ## Installing
 
 You need **Python 3.10 or newer** and an internet connection.
+Node.js and `npx` are required for Playwright MCP browser commands.
 
-**1. Install the sound library your computer needs**
+**1. Install Node.js and the sound library**
+
+Install Node.js from <https://nodejs.org/> and verify `npx`:
+
+```bash
+npx --version
+```
+
+Then install the sound library:
 
 ```bash
 brew install portaudio                                # macOS
@@ -84,6 +96,12 @@ The whole journey is easy to follow:
       |            |
       v            v
   commands.py   gemini_ai.ask_gemini()
+      |
+      v
+browser/research
+      |
+      v
+browser_agent.run_browser_command()
       |            |
       +-----+------+
             |
@@ -99,6 +117,8 @@ The whole journey is easy to follow:
 | `speech.py` | listening to the microphone and speaking out loud |
 | `commands.py` | opening apps, closing apps, taking screenshots |
 | `gemini_ai.py` | asking Gemini AI a question |
+| `browser_agent.py` | researching webpages and performing requested browser actions |
+| `browser.py` | opening standalone websites with Playwright |
 | `personality.py` | the greeting, based on the time of day |
 | `wakeword.py` | optional: waiting for you to say "Didi" |
 | `config.py` | her name and language |
@@ -123,6 +143,21 @@ thinking deeply. You can change the model in `.env` without touching any code.
 
 If the key is missing or the internet is down, CatCodeDidi says so politely
 instead of crashing.
+
+## Browser agent
+
+Speak commands beginning with `browser` or `research` to use the browser agent.
+For example:
+
+```text
+browser open github and click Sign in
+research the latest Python release
+```
+
+The browser agent keeps an MCP adapter active so browser commands can reuse the
+same browser session. It requires `GEMINI_API_KEY` in `.env`, Node.js/npm
+(`npx`), and `crewai-tools[mcp]`. MCP stops through the registered exit handler
+and when the voice assistant receives a shutdown command or Ctrl+C.
 
 ---
 
@@ -153,11 +188,13 @@ It listens for exactly three phrases: **"Cat Code Didi"**, **"Cat Code"** and
 
 ```bash
 pip install -r requirements-dev.txt
-pytest
+python -m pytest
 ```
 
-36 tests. They are written to be readable too — open `tests/test_main.py` to
-see how each sentence is sent to the right place.
+Mock tests are kept under `tests/test_browser_agent.py` and
+`tests/test_main_browser_routing.py`. They should mock Gemini, the microphone,
+`pyautogui`, MCP, and application open/close calls, so the test suite does not
+use Gemini quota or control the real desktop.
 
 ---
 

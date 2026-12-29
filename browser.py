@@ -46,22 +46,20 @@ def open_website(search_keyword: str):
 
         page.wait_for_load_state("domcontentloaded")
 
-        if "google.com" not in page.url:
-            print("Successfully Opened new tab!!")
-            page.wait_for_timeout(10000)
-        else:
-            if redirect_notice_verify(page):
-                page.wait_for_load_state("domcontentloaded")
-                print("Successfully Opened new tab!!")
-                page.wait_for_timeout(10000)
-            else:
-                try:
-                    page.wait_for_selector("h3", timeout=15000)
-                    first_link = page.locator("h3").first
-                    first_link.click()
-                    print("Successfully Opened new tab!!")
-                    page.wait_for_timeout(10000)
+        if "google.com" in page.url and not redirect_notice_verify(page):
+            try:
+                page.locator("h3").first.click(timeout=15000)
+            except PlaywrightTimeoutError:
+                print("Couldn't Find Search Result")
+                return None
 
-                except Exception:
-                    print("Couldn't Find Search Result")
+        try:
+            page.wait_for_url(
+                lambda u: "google.com/search" not in u and "google.com/url" not in u,
+                timeout=15000,
+            )
+        except PlaywrightTimeoutError:
+            print("Website open nahi hui")
+            return None
 
+        return page.url
