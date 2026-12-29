@@ -5,6 +5,39 @@ import speech
 import wakeword
 from config import BOT_NAME
 import data
+import browser
+import re
+import sys
+
+
+
+def open_website_reply(lowered_input):
+    search_keyword = re.sub(
+        r"\b(?:open|on website|on web|on browser|website pe|website par|"
+        r"browser me|browser pe|web pe|website|browser|web)\b",
+        " ",
+        lowered_input,
+    )
+    search_keyword = " ".join(search_keyword.split())
+
+    if not search_keyword:
+        return "Kaunsi website kholni hai?"
+
+    try:
+        browser.open_website(search_keyword)
+        return f"Thik hai Maalik, {search_keyword} khol rahi hu."
+    except Exception:
+        return "Maalik, website kholne mein dikkat aa gayi."
+
+def browser_agent_reply(mode, instruction):
+    if not instruction:
+        return "Maalik, browser mein kya karna hai?"
+    try:
+        import browser_agent 
+        return browser_agent.run_browser_command(mode, instruction)
+    except Exception as error:
+        print(f"Browser agent error: {error}")
+        return "Maalik, browser agent mein dikkat aa gayi."
 
 
 def handle_user_input(user_input):
@@ -13,20 +46,36 @@ def handle_user_input(user_input):
         return ""
 
     first_word = words[0].lower()
+    lowered_input = user_input.lower()
+    keyboard_commands = (
+        data.open_new_tab_commands + data.close_tab_commands
+        + data.open_history_commands + data.open_bookmarks_commands
+        + data.open_browser_menu_commands + data.open_dev_tools_commands
+        + data.open_private_window_commands + data.refresh_page_commands
+    )
+    is_keyboard = lowered_input.strip() in keyboard_commands  
 
-    if first_word == "open" and len(words) > 1:
-        app_name = " ".join(words[1:])
-        return commands.open_application(app_name)
+    if first_word in ("browser", "research") and not is_keyboard:
+        return browser_agent_reply(first_word, " ".join(words[1:]))
 
-    elif first_word == "close" and len(words) > 1:
-        app_name = " ".join(words[1:])
-        return commands.close_application(app_name)
+    is_website_command = first_word == "open" and any(
+        re.search(rf"\b{re.escape(phrase)}\b", lowered_input)
+        for phrase in data.website_commands
+    )
 
+    if is_website_command:
+        return open_website_reply(lowered_input)          
+
+    elif first_word == "open" and len(words) > 1 and not is_keyboard:
+        return commands.open_application(" ".join(words[1:]))   
+
+    elif first_word == "close" and len(words) > 1 and not is_keyboard:
+        return commands.close_application(" ".join(words[1:]))   
     elif "screenshot" in user_input.lower():
         return commands.take_screenshot()
 
     elif commands.is_creator_question(user_input):
-        return "Mere Papa Anant Hai!"
+        return "Mere Creator Anant Hai!"
 
     elif first_word == "mute":
         speech.set_muted(True)
@@ -36,6 +85,12 @@ def handle_user_input(user_input):
     elif first_word == "unmute":
         speech.set_muted(False)
         return "Maalik, ab mai phir se bol sakti hu!"
+
+    elif user_input.strip().lower() in data.increase_volume_to_100_commands:
+        commands.Increase_volume_to_100()
+
+    elif user_input.strip().lower() in data.decrease_volume_to_0_commands:
+        commands.Decrease_volume_to_0()
 
     elif user_input.strip().lower() in data.increase_volume_commands:
         commands.Increase_volume()
@@ -108,12 +163,10 @@ def handle_user_input(user_input):
 
     elif user_input.strip().lower() in data.study_mode_commands:
         commands.start_study_mode()
-    elif user_input.strip().lower() in data.study_mode_commands:
+    elif user_input.strip().lower() in data.chill_mode_commands:
         commands.start_chill_mode()
-
     else:
         return gemini_ai.ask_gemini(user_input)
-
 
 def show_and_speak(reply):
     if not reply:
@@ -157,3 +210,6 @@ if __name__ == "__main__":
         main()
     except KeyboardInterrupt:
         print("\nGoodbye!")
+    finally:
+        if "browser_agent" in sys.modules:
+            sys.modules["browser_agent"].stop_browser()

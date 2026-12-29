@@ -8,12 +8,13 @@ import subprocess
 import speech
 import pyscreenshot
 
-from data import FATHER_RELATED_QUESTIONS
+from data import Creator_Related_Questions
 
 SYSTEM = platform.system()
 
 PROJECT_FOLDER = os.path.dirname(os.path.abspath(__file__))
 SCREENSHOT_FOLDER = os.path.join(PROJECT_FOLDER, "screenshots")
+DICTATION_FILE = os.path.join(PROJECT_FOLDER, "dictation.txt")
 
 
 def find_mac_app(app_name):
@@ -115,7 +116,7 @@ def take_screenshot():
 
 
 def is_creator_question(user_input):
-    return user_input.strip().lower() in FATHER_RELATED_QUESTIONS
+    return user_input.strip().lower() in Creator_Related_Questions
 
 
 def Increase_volume():
@@ -124,6 +125,14 @@ def Increase_volume():
 
 def Decrease_volume():
     pyautogui.press("volumedown")
+
+
+def Increase_volume_to_100():
+    pyautogui.press("volumeup", presses=100)
+
+
+def Decrease_volume_to_0():
+    pyautogui.press("volumedown", presses=100)
 
 
 def greet_user_back():
@@ -207,14 +216,17 @@ def open_private_window():
 
 
 def dictate_text():
-    print("Listening for dictation...")
+    print("Start Dictating")
     dictated_text = speech.listen_to_user()
 
-    if not dictated_text:
+    if not dictated_text or not dictated_text.strip():
         return "I could not understand the dictation, Maalik."
 
+    with open(DICTATION_FILE, "a", encoding="utf-8") as dictation_file:
+        dictation_file.write(f"{dictated_text}\n")
+
     pyautogui.write(dictated_text, interval=0.02)
-    return "Dictation typed, Maalik."
+    return "Dictation saved to dictation.txt and typed, Maalik."
 
 APP_ALIASES = {
     "Visual Studio Code": ["vs code", "vscode", "vs-code", "v s code", "visual studio code"],
@@ -279,3 +291,5 @@ def start_study_mode():
 def start_chill_mode():
     global chill_apps
     chill_apps = open_mode_apps(chill_apps)
+
+

@@ -1,12 +1,14 @@
-
-FATHER_RELATED_QUESTIONS = (
-    "who is your father",
-    "tere papa ka naam kya hai",
-    "tumhare papa ka naam kya hai",
-    "tumhare papa kaun hai",
+# Refer to commands.py
+Creator_Related_Questions = (
+    "who is your creator",
+    "tere creator ka naam kya hai",
+    "tumhare creator ka naam kya hai",
+    "tumhare creator kaun hai",
     "tumhara developer kaun hai",
     "tumhen banaya kisne hai",
     "tumhen banaya",
+    "tumhe banaya kisne hai",
+    "tumhe banaya",
 )
 
 exit_commands = [
@@ -28,6 +30,13 @@ increase_volume_commands = [
     "sound tez karo"
 ]
 
+increase_volume_to_100_commands = [
+    "volume 100",
+    "set volume to 100",
+    "full volume",
+    "max volume"
+]
+
 
 greeting_commands = [
     "hi",
@@ -45,6 +54,14 @@ decrease_volume_commands = [
     "decrease volume",
     "sound kam karo",
     "sound dhire karo"
+]
+
+decrease_volume_to_0_commands = [
+    "volume 0",
+    "volume zero",
+    "set volume to 0",
+    "sound band karo",
+    "awaaz band karo"
 ]
 
 open_new_tab_commands = [
@@ -192,7 +209,7 @@ scroll_down_commands = [
 scoll_to_top_commands = [
     "scroll to top",
     "shuruwat me jao",
-    'shuru me jao'
+    'shuru me jao',
     'shuruwat par jao',
     'shuru par jao'
 ]
@@ -200,7 +217,7 @@ scoll_to_top_commands = [
 scoll_to_end_commands = [
     "scroll to end",
     "ant me jao",
-    'aakhiri me jao'
+    'aakhiri me jao',
     'ant par jao',
     'aakhiri par jao',
     'last me jao',
@@ -212,7 +229,7 @@ development_mode_commands = [
     "development mode start karo",
     "development mode shuru karo",
     "development karna hai",
-    "mujhe development karna hai"
+    "mujhe development karna hai",
 ]
 
 study_mode_commands = [
@@ -226,7 +243,7 @@ chill_mode_commands = [
     "chill mode start karo",
     "chill mode shuru karo",
     "chill karna hai", 
-    'chill karte hai'
+    'chill karte hai',
 ]
 
 dicate_commands = [
@@ -240,4 +257,15 @@ dicate_commands = [
     "meri baat likho",
     "dictation shuru karo",
     "bolkar likho",
+]
+
+website_commands = [
+    "on website",
+    "on web",
+    "on browser",
+    "website pe",
+    "website par",
+    "browser me",
+    "browser pe",
+    "web pe",
 ]
