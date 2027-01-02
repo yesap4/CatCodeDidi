@@ -19,10 +19,14 @@ no classes, and the whole program flow fits on one screen.
 | `browser click the Sign in button` | uses the browser agent for a browser action |
 | `research the latest Python release` | asks the browser agent to research a topic |
 | `close Google Chrome` | closes the app |
+| `open new tab` / `close tab` / `open history` | controls browser tabs and pages |
+| `zoom in` / `zoom out` / `refresh` | adjusts or refreshes the current page |
+| `scroll up` / `scroll down` / `scroll to top` / `scroll to end` | scrolls the page |
+| `increase volume` / `decrease volume` / `mute` / `unmute` | controls sound and the assistant's voice |
 | `take a screenshot` | saves a picture of your screen |
 | `dictate` / `jo mai bolu likho` | appends the next spoken phrase to `dictation.txt` and types it into the focused app |
+| `development mode` / `study mode` / `chill mode` | remembers and opens a set of apps for that mode |
 | `who is your father` | she tells you who made her |
-| `mute` / `unmute` | turns her voice off and on |
 | `shutdown`, `bye`, `good night` | quits |
 | anything else | Gemini AI answers it |
 
@@ -31,7 +35,9 @@ no classes, and the whole program flow fits on one screen.
 ## Installing
 
 You need **Python 3.10 or newer** and an internet connection.
-Node.js and `npx` are required for Playwright MCP browser commands.
+Node.js and `npx` are required for Playwright MCP browser commands. An internet
+connection is also needed for speech recognition, text-to-speech, Gemini, and
+wake-word model setup.
 
 **1. Install Node.js and the sound library**
 
@@ -54,9 +60,21 @@ Windows needs nothing extra.
 **2. Set up the project**
 
 ```bash
+# macOS/Linux
 python3 -m venv .venv
-source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+source .venv/bin/activate
+
+# Windows PowerShell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+With the virtual environment active:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m playwright install chromium
 ```
 
 **3. Add your Gemini key** (optional — everything except AI answers works without it)
@@ -68,6 +86,11 @@ cp .env.example .env
 ```
 
 Open `.env` and paste your key next to `GEMINI_API_KEY=`.
+On Windows PowerShell, copy it with:
+
+```powershell
+Copy-Item .env.example .env
+```
 
 **4. Run it**
 
@@ -184,25 +207,12 @@ It listens for exactly three phrases: **"Cat Code Didi"**, **"Cat Code"** and
 
 ---
 
-## Running the tests
-
-```bash
-pip install -r requirements-dev.txt
-python -m pytest
-```
-
-Mock tests are kept under `tests/test_browser_agent.py` and
-`tests/test_main_browser_routing.py`. They should mock Gemini, the microphone,
-`pyautogui`, MCP, and application open/close calls, so the test suite does not
-use Gemini quota or control the real desktop.
-
----
-
 ## If something goes wrong
 
 | Problem | Fix |
 |---|---|
 | `pip install pyaudio` fails | Install PortAudio first (step 1 above). |
+| `npx` is not found | Install Node.js, reopen the terminal, and verify with `npx --version`. |
 | "I cannot use the microphone" | Give your terminal microphone permission in your system settings. |
 | "Sorry, I could not understand that" | Background noise, or no internet — speech recognition happens online. |
 | The screenshot is blank on macOS | Allow Screen Recording in System Settings > Privacy & Security. |
@@ -221,5 +231,5 @@ checks which one you are using:
 | Open an app | `AppOpener` | `open -a` | runs the command directly |
 | Close an app | `AppOpener` | `osascript` | `pkill` |
 
-Tested on macOS with Python 3.13. The Windows and Linux code is written and
-covered by tests, but has not been run on those machines yet.
+Tested on macOS with Python 3.13. The Windows and Linux code is written but has
+not been run on those machines yet.

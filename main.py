@@ -24,7 +24,8 @@ def open_website_reply(lowered_input):
         return "Kaunsi website kholni hai?"
 
     try:
-        browser.open_website(search_keyword)
+        if not browser.open_website(search_keyword):
+            return "Maalik, website kholne mein dikkat aa gayi."
         return f"Thik hai Maalik, {search_keyword} khol rahi hu."
     except Exception:
         return "Maalik, website kholne mein dikkat aa gayi."
@@ -53,15 +54,26 @@ def handle_user_input(user_input):
         + data.open_browser_menu_commands + data.open_dev_tools_commands
         + data.open_private_window_commands + data.refresh_page_commands
     )
-    is_keyboard = lowered_input.strip() in keyboard_commands  
+    is_keyboard = False
+    if lowered_input.strip() in keyboard_commands:
+        is_keyboard = True
 
-    if first_word in ("browser", "research") and not is_keyboard:
-        return browser_agent_reply(first_word, " ".join(words[1:]))
 
-    is_website_command = first_word == "open" and any(
-        re.search(rf"\b{re.escape(phrase)}\b", lowered_input)
-        for phrase in data.website_commands
-    )
+    if first_word in data.browser_commands and not is_keyboard:
+        # For click and search we send the whole sentence
+        if first_word == "click" or first_word == "search":
+            instruction = user_input
+        else:
+            instruction = " ".join(words[1:])
+
+        return browser_agent_reply(first_word, instruction)
+
+    # Check if the user wants to open a website
+    is_website_command = False
+    if first_word == "open":
+        for phrase in data.website_commands:
+            if re.search(rf"\b{re.escape(phrase)}\b", lowered_input):
+                is_website_command = True
 
     if is_website_command:
         return open_website_reply(lowered_input)          
@@ -198,7 +210,7 @@ def main():
         print(f"\nYou: {user_input}")
 
         if user_input.strip().lower() in data.exit_commands:
-            show_and_speak("Good Bye, Maalik! Sulululu")
+            show_and_speak("Good Bye, Maalik! Meowww")
             break
 
         reply = handle_user_input(user_input)

@@ -1,26 +1,25 @@
-# CatCodeDidi Python dependencies (core services).
+# CatCodeDidi core Python dependencies.
 
-# Speech input
-SpeechRecognition        # microphone capture + Google Web Speech API
-PyAudio                  # PortAudio bindings; needs PortAudio installed (see README)
+# Speech input and output
+SpeechRecognition
+PyAudio
+gTTS
+playsound3
 
-# Speech output
-gTTS                     # Google text-to-speech (online)
-playsound3               # cross-platform audio playback
+# Gemini and environment configuration
+google-genai
+python-dotenv
 
-# AI
-crewai                   # CrewAI agents and LLM integration
-crewai-tools[mcp]        # CrewAI MCP adapters for Playwright MCP
-mcp                      # Model Context Protocol client/server package
-google-genai             # official Gemini SDK (client-based google.genai API)
-python-dotenv            # reads GEMINI_API_KEY / GEMINI_MODEL from .env
-
-# Screenshots
-pyscreenshot
-Pillow                   # image backend used by pyscreenshot
-
-# Opening/closing apps on Windows (unused on macOS/Linux)
-AppOpener; sys_platform == "win32"
-pyautogui
-# Browser automation
+# CrewAI browser agent and Playwright MCP
+crewai
+crewai-tools[mcp]
+mcp
 playwright
+
+# Screenshots and desktop automation
+pyscreenshot
+Pillow
+pyautogui
+
+# Windows application opening/closing
+AppOpener; sys_platform == "win32"
