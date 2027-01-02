@@ -59,7 +59,11 @@ def listen_to_user():
     try:
         with sr.Microphone() as microphone:
             print("\nListening...")
-            recognizer.adjust_for_ambient_noise(microphone, duration=0.4)
+            recognizer.adjust_for_ambient_noise(microphone, duration=1)
+            recognizer.energy_threshold *= 1.2  # Treats low background noise as silence
+            recognizer.dynamic_energy_threshold = False  # Keeps the limit fixed while listening
+            recognizer.pause_threshold = 0.8  # Stops after 0.8s of silence
+            print("Speak Now...")
             audio = recognizer.listen(
                 microphone,
                 timeout=LISTEN_TIMEOUT,
