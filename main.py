@@ -55,7 +55,7 @@ def handle_user_input(user_input):
     )
     is_keyboard = lowered_input.strip() in keyboard_commands  
 
-    if first_word in ("browser", "research") and not is_keyboard:
+    if first_word in data.browser_commands and not is_keyboard:
         return browser_agent_reply(first_word, " ".join(words[1:]))
 
     is_website_command = first_word == "open" and any(
@@ -198,7 +198,7 @@ def main():
         print(f"\nYou: {user_input}")
 
         if user_input.strip().lower() in data.exit_commands:
-            show_and_speak("Good Bye, Maalik! Sulululu")
+            show_and_speak("Good Bye, Maalik! Meowww")
             break
 
         reply = handle_user_input(user_input)

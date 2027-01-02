@@ -269,3 +269,7 @@ website_commands = [
     "browser pe",
     "web pe",
 ]
+
+browser_commands = [
+    "browser", "brouser", "browse", "broswer", "brower", "broser", "browsr", "research", "search","click","browsers"
+]

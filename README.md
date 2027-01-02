@@ -57,6 +57,7 @@ Windows needs nothing extra.
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+playwright install chromium
 ```
 
 **3. Add your Gemini key** (optional — everything except AI answers works without it)
@@ -184,20 +185,6 @@ It listens for exactly three phrases: **"Cat Code Didi"**, **"Cat Code"** and
 
 ---
 
-## Running the tests
-
-```bash
-pip install -r requirements-dev.txt
-python -m pytest
-```
-
-Mock tests are kept under `tests/test_browser_agent.py` and
-`tests/test_main_browser_routing.py`. They should mock Gemini, the microphone,
-`pyautogui`, MCP, and application open/close calls, so the test suite does not
-use Gemini quota or control the real desktop.
-
----
-
 ## If something goes wrong
 
 | Problem | Fix |
@@ -221,5 +208,5 @@ checks which one you are using:
 | Open an app | `AppOpener` | `open -a` | runs the command directly |
 | Close an app | `AppOpener` | `osascript` | `pkill` |
 
-Tested on macOS with Python 3.13. The Windows and Linux code is written and
-covered by tests, but has not been run on those machines yet.
+Tested on macOS with Python 3.13. The Windows and Linux code is written but has
+not been run on those machines yet.
